@@ -83,10 +83,12 @@ Registro de lo que se ha ido haciendo en Hoguera, con las decisiones y los probl
 
 **Decisiones:**
 - Los 404 de la consola, que son lo que baja prácticas recomendadas a 96, no se tocan: Next precarga los enlaces a `/partidas/[slug]`, `/entrar`, `/directores` y `/publicar`, que aún no existen. Desaparecen al hacer esas páginas; quitar la precarga sería un apaño que luego habría que deshacer.
-- «JavaScript antiguo» (14 KiB) y «JavaScript sin usar» (29 KiB) salen del código propio de Next y de React, no del proyecto.
-- La hoja de estilos que bloquea el pintado (unos 150 ms en móvil, 5 KiB comprimida) se deja enlazada. Meterla dentro del HTML quitaría esa petición, pero se descargaría otra vez en cada página. Con 100 en rendimiento no compensa.
+- «JavaScript antiguo» (14 KiB) y «JavaScript sin usar» (29 KiB) salen del código propio de Next y de React, no del proyecto. Los polyfills vienen fijos en `next/dist/build/polyfills/polyfill-module.js` y no se pueden quitar desde la configuración.
+- La hoja de estilos que bloquea el pintado (unos 150 ms en móvil, 5 KiB comprimida) se deja enlazada. Se probó `experimental.inlineCss` de Next, que la mete dentro del HTML: Next la repite también en los datos de React y el HTML comprimido pasa de 7 a 20 KiB. Medido con Lighthouse en móvil, tres veces cada versión sobre la compilación de producción en local, el primer contenido sale en unos 860 ms con la opción y en unos 755 ms sin ella. Se descarta.
+- Las 8 letras (Barlow 400, 500, 600 y 700; Vollkorn 700, cursiva 400 y 500; Vollkorn SC 700) se usan todas en la home. Quitar alguna cambia el diseño, así que se deja para cuando se elija la letra definitiva.
 
 **Problemas:**
 - La API de PageSpeed respondió que se había superado el cupo diario y la página del informe solo se ve con JavaScript. Por eso se usó Lighthouse en local.
+- En la primera medición sin `inlineCss` el servidor nuevo no arrancó porque el anterior seguía ocupando el puerto 3001, y se midió otra vez la versión vieja. Se cerró ese proceso y se repitió.
 
 **Comprobado:** 14 pruebas automáticas, `npm run lint`, `npm run typecheck` y `npm run build` sin errores. En local, los tres enlaces llevan «Ver ficha de …». No cambia nada visible.
