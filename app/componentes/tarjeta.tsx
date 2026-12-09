@@ -21,7 +21,7 @@ export function Tarjeta({ partida }: { partida: Partida }) {
         </p>
         <div className="tarjeta-pie">
           <b>{quedan(libres(partida))}</b>
-          <Link href={enlace} aria-label={`Ver la ficha de ${partida.titulo}`}>
+          <Link href={enlace} aria-label={`Ver ficha de ${partida.titulo}`}>
             Ver ficha
           </Link>
         </div>

@@ -71,3 +71,22 @@ Registro de lo que se ha ido haciendo en Hoguera, con las decisiones y los probl
 **Problemas:** ninguno.
 
 **Comprobado:** 14 pruebas automáticas, `npm run lint`, `npm run typecheck` y `npm run build` sin errores. La web carga en local con el script incluido. El componente no pinta nada, así que no cambia nada visible.
+
+## 4. Revisión con Lighthouse
+
+**Pedido:** revisar lo que dice PageSpeed Insights de https://hoguera.vercel.app y mejorarlo.
+
+**Hecho:**
+- Lighthouse lanzado en local contra la web publicada, en escritorio y en móvil, porque la API de PageSpeed había agotado su cupo diario. Es el mismo motor que usa PageSpeed.
+- Notas en los dos: rendimiento 100, accesibilidad 100, prácticas recomendadas 96 y SEO 100. En móvil: primer contenido y mayor contenido a 0,9 s, bloqueo 10 ms y desplazamiento 0,03.
+- Enlace «Ver ficha» de las tarjetas: el `aria-label` pasa de «Ver la ficha de …» a «Ver ficha de …». El nombre accesible tiene que empezar por el texto que se ve, para que quien usa la web con la voz pueda decir «Ver ficha».
+
+**Decisiones:**
+- Los 404 de la consola, que son lo que baja prácticas recomendadas a 96, no se tocan: Next precarga los enlaces a `/partidas/[slug]`, `/entrar`, `/directores` y `/publicar`, que aún no existen. Desaparecen al hacer esas páginas; quitar la precarga sería un apaño que luego habría que deshacer.
+- «JavaScript antiguo» (14 KiB) y «JavaScript sin usar» (29 KiB) salen del código propio de Next y de React, no del proyecto.
+- La hoja de estilos que bloquea el pintado (unos 150 ms en móvil, 5 KiB comprimida) se deja enlazada. Meterla dentro del HTML quitaría esa petición, pero se descargaría otra vez en cada página. Con 100 en rendimiento no compensa.
+
+**Problemas:**
+- La API de PageSpeed respondió que se había superado el cupo diario y la página del informe solo se ve con JavaScript. Por eso se usó Lighthouse en local.
+
+**Comprobado:** 14 pruebas automáticas, `npm run lint`, `npm run typecheck` y `npm run build` sin errores. En local, los tres enlaces llevan «Ver ficha de …». No cambia nada visible.
