@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 // Letras servidas desde el propio proyecto, sin pedir nada a Google
 import "@fontsource/barlow/400.css"
@@ -55,6 +56,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <Cabecera />
         <main id="contenido">{children}</main>
         <Pie />
+        {/* Mide la velocidad real de la web en Vercel; en local no envía nada */}
+        <SpeedInsights />
       </body>
     </html>
   )

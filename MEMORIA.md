@@ -9,6 +9,7 @@ Registro de lo que se ha ido haciendo en Hoguera, con las decisiones y los probl
 - Home de la dirección visual Y2 maquetada, en claro y en oscuro, con datos de ejemplo.
 - Pruebas automáticas: 14, todas correctas (`npm test`).
 - Código en GitHub: https://github.com/acruzlarrar/hoguera
+- Speed Insights de Vercel instalado; empezará a medir cuando la web esté en Vercel.
 - Pendiente: conectar con Vercel y apuntar `hoguerarol.com`.
 - Pendiente: paleta y letra definitivas, según el resultado de la encuesta.
 - Pendiente: las páginas a las que ya llevan los enlaces (`/partidas/[slug]`, `/entrar`, `/directores`, `/publicar`). Mientras tanto muestran el aviso de `app/not-found.tsx`.
@@ -54,3 +55,19 @@ Registro de lo que se ha ido haciendo en Hoguera, con las decisiones y los probl
 - `npm test` fallaba con «Cannot read properties of undefined (reading 'config')» y 0 pruebas. Pasaba al lanzarlo desde `d:\Alfonso\hoguera` (unidad en minúscula, como la abre VS Code): Vitest trabaja en `D:` y en Windows carga dos copias de sí mismo. Desde `D:\Alfonso\hoguera` pasan las 14. No es un fallo del código; si vuelve a salir, abrir la terminal en `D:`.
 
 **Comprobado:** 14 pruebas automáticas (desde `D:`), `npm run lint`, `npm run typecheck` y `npm run build` sin errores. La web carga en local. No cambia nada visible, así que no hace falta revisar los tamaños ni los modos.
+
+## 3. Speed Insights de Vercel
+
+**Pedido:** añadir Speed Insights de Vercel.
+
+**Hecho:**
+- Instalado `@vercel/speed-insights`.
+- Componente `<SpeedInsights />` en `app/layout.tsx`, al final del `body`, para que mida todas las páginas.
+
+**Decisiones:**
+- Se usa la versión para Next.js (`@vercel/speed-insights/next`), que sigue los cambios de página sin recargar.
+- No hace falta configurar nada en el código. Para que lleguen datos hay que activar Speed Insights en el panel del proyecto en Vercel.
+
+**Problemas:** ninguno.
+
+**Comprobado:** 14 pruebas automáticas, `npm run lint`, `npm run typecheck` y `npm run build` sin errores. La web carga en local con el script incluido. El componente no pinta nada, así que no cambia nada visible.
