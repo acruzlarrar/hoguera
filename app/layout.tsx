@@ -15,6 +15,7 @@ import "./globals.css"
 
 import { Cabecera } from "./componentes/cabecera"
 import { Pie } from "./componentes/pie"
+import { Avisos } from "./componentes/ui/avisos"
 import { GUION_DEL_TEMA } from "./guion-tema"
 import { SITIO } from "@/lib/sitio"
 
@@ -56,6 +57,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <Cabecera />
         <main id="contenido">{children}</main>
         <Pie />
+        <Avisos />
         {/* Mide la velocidad real de la web en Vercel; en local no envía nada */}
         <SpeedInsights />
       </body>

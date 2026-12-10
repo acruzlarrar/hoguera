@@ -1,37 +1,33 @@
 import Link from "next/link"
 
 import { SITIO } from "@/lib/sitio"
+import { Emblema } from "./adornos"
 import { BotonTema } from "./boton-tema"
+import { MenuMovil } from "./menu-movil"
 
+const ENLACE = "font-semibold text-texto no-underline whitespace-nowrap hover:text-oro"
+
+/** Fija arriba al bajar, para tener siempre a mano el buscador y la cuenta. */
 export function Cabecera() {
   return (
-    <header className="cabecera">
-      <div className="contenedor cabecera-dentro">
-        <Link href="/" className="logo">
+    <header className="sticky top-0 z-40 border-b-[1.5px] border-marco bg-cabecera/95 backdrop-blur-sm">
+      <div className="contenedor flex h-16 items-center gap-4">
+        <Link href="/" className="logo inline-flex items-center gap-2 text-[23px] sm:text-[27px]">
+          <Emblema className="size-7 sm:size-8" />
           {SITIO.nombre}
         </Link>
-        {/* La página de resultados aún no existe: de momento lleva a la lista de la home */}
-        <form className="buscador" role="search" action="/" method="get">
-          <label className="solo-lectores" htmlFor="que">
-            Qué quieres jugar
-          </label>
-          <input id="que" name="que" className="campo campo-que" placeholder="Partida de rol, Magic..." />
-          <label className="solo-lectores" htmlFor="donde">
-            Dónde
-          </label>
-          <input id="donde" name="donde" className="campo campo-donde" placeholder={SITIO.ciudad} />
-          <button type="submit" className="cta">
-            Buscar
-          </button>
-        </form>
-        <nav className="cabecera-enlaces" aria-label="Cuenta">
-          <Link href="/directores" className="enlace-plano">
+        <nav aria-label="Principal" className="ml-auto flex items-center gap-3 sm:gap-6">
+          <Link href="/#partidas" className={`${ENLACE} hidden md:inline`}>
+            Buscar partidas
+          </Link>
+          <Link href="/directores" className={`${ENLACE} hidden sm:inline`}>
             Para directores
           </Link>
-          <Link href="/entrar" className="boton-borde">
+          <Link href="/entrar" className="boton-borde max-sm:hidden">
             Entrar
           </Link>
           <BotonTema />
+          <MenuMovil />
         </nav>
       </div>
     </header>

@@ -30,7 +30,7 @@ export function BotonTema() {
   return (
     <button
       type="button"
-      className="boton-tema"
+      className="inline-flex size-10 flex-none items-center justify-center rounded-md border-[1.5px] border-linea text-oro hover:border-oro [&>svg]:size-5"
       aria-label="Modo oscuro"
       title={oscuro ? "Pasar a modo claro" : "Pasar a modo oscuro"}
       aria-pressed={oscuro}

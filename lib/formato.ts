@@ -3,11 +3,17 @@ const ZONA = "Europe/Madrid"
 
 const mayuscula = (texto: string) => texto.charAt(0).toUpperCase() + texto.slice(1)
 
-function partes(fecha: string, opciones: Intl.DateTimeFormatOptions) {
+function partes(fecha: string | Date, opciones: Intl.DateTimeFormatOptions) {
   const lista = new Intl.DateTimeFormat("es-ES", { timeZone: ZONA, ...opciones }).formatToParts(
     new Date(fecha),
   )
   return Object.fromEntries(lista.map((p) => [p.type, p.value])) as Record<string, string>
+}
+
+/** El día en España, como «2026-12-10». Sirve para comparar fechas sin horas. */
+export function diaEnEspana(fecha: string | Date): string {
+  const p = partes(fecha, { year: "numeric", month: "2-digit", day: "2-digit" })
+  return `${p.year}-${p.month}-${p.day}`
 }
 
 export function hora(fecha: string): string {
