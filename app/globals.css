@@ -11,10 +11,10 @@
 @custom-variant dark (&:where([data-tema="oscuro"], [data-tema="oscuro"] *));
 
 :root {
-  /* Letras (se cargan en layout.tsx) */
-  --letra-titulos: "Vollkorn", Georgia, serif;
-  --letra-versalitas: "Vollkorn SC", Georgia, serif;
-  --letra-texto: "Barlow", system-ui, sans-serif;
+  /* Letras (se cargan en letras.ts; las variables --fuente-* las pone next/font) */
+  --letra-titulos: var(--fuente-vollkorn), Georgia, serif;
+  --letra-versalitas: var(--fuente-vollkorn-sc), Georgia, serif;
+  --letra-texto: var(--fuente-barlow), system-ui, sans-serif;
 
   /* Modo claro */
   --fondo: #f7efe5;
@@ -132,11 +132,11 @@
     }
   }
 
-  /* Animaciones de la home: portada, borde de la ficha y plaza liberada */
+  /* Animaciones de la home. Todas mueven solo «transform» y «opacity», que
+     las hace la tarjeta gráfica sin repintar la página. */
   --animate-deriva: deriva 18s ease-in-out infinite alternate;
-  --animate-brillo: brillo 5s linear infinite;
   --animate-giro: giro 7s linear infinite;
-  --animate-latido: latido 2.4s ease-in-out infinite;
+  --animate-palabra: palabra 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 
   @keyframes deriva {
     0% {
@@ -150,37 +150,18 @@
     }
   }
 
-  @keyframes brillo {
+  @keyframes palabra {
     from {
-      background-position: 150% 0;
-    }
-    to {
-      background-position: -50% 0;
+      opacity: 0;
+      transform: translateY(0.35em);
     }
   }
 
   @keyframes giro {
     to {
-      --angulo: 360deg;
+      transform: rotate(360deg);
     }
   }
-
-  @keyframes latido {
-    50% {
-      box-shadow: 0 0 0 6px color-mix(in srgb, var(--cta) 0%, transparent);
-    }
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta) 55%, transparent);
-    }
-  }
-}
-
-/* Ángulo que se puede animar, para el borde que gira */
-@property --angulo {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
 }
 
 @theme inline {
@@ -364,7 +345,7 @@
   /* Campos de formulario */
 
   .campo {
-    font: 500 16px var(--letra-texto);
+    font: 400 16px var(--letra-texto);
     color: var(--texto);
     background: var(--campo);
     border: 1.5px solid var(--linea);
@@ -525,6 +506,243 @@
   .insignia-aviso {
     background: var(--cta);
     color: var(--sobre-cta);
+  }
+
+  /* Carta de partida (carta-partida.tsx): la partida como una carta de juego
+     de cartas. Va en clases propias y no en clases de Tailwind porque se
+     repite muchas veces en la home y así el HTML pesa mucho menos. */
+
+  .carta-escena {
+    height: 100%;
+    perspective: 1000px;
+  }
+
+  .carta,
+  .carta-dorso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius: 16px;
+    background: var(--imagen);
+    padding: 7px;
+    box-shadow: 0 14px 34px var(--sombra);
+    transform-style: preserve-3d;
+  }
+
+  .carta-cara {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden;
+    border-radius: 11px;
+    border: 1.5px solid var(--marco);
+    background: var(--superficie);
+  }
+
+  .carta-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1.5px solid var(--marco);
+    background: var(--caja);
+    padding: 8px 12px;
+  }
+
+  .carta-titulo {
+    min-width: 0;
+    flex-grow: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+    line-height: 1.25;
+  }
+
+  .carta-titulo a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+
+  /* Toda la carta lleva a la ficha */
+  .carta-titulo a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  .carta-gema {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    rotate: 45deg;
+    border-radius: 3px;
+    border: 1.5px solid var(--oro);
+    background: var(--imagen);
+    text-decoration: none;
+  }
+
+  .carta-gema > span {
+    rotate: -45deg;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--sobre-imagen);
+  }
+
+  .carta-ilustracion {
+    height: 7rem;
+    border-bottom: 1.5px solid var(--marco);
+  }
+
+  .carta-insignias {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .carta-tipo {
+    border-bottom: 1px solid var(--linea);
+    padding: 6px 12px;
+    font-family: var(--letra-versalitas);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--oro);
+  }
+
+  .carta-texto {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 6px;
+    padding: 10px 12px 12px;
+    font-size: 14.5px;
+    color: var(--texto-2);
+  }
+
+  .carta-texto > p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .carta-texto > p > svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    color: var(--oro);
+  }
+
+  .carta-pie {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 12px 12px;
+  }
+
+  .carta-precio {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--texto-2);
+  }
+
+  /* Plazas libres sobre el total, abajo a la derecha, como ataque y defensa */
+  .carta-plazas {
+    position: relative;
+    margin: 0 -4px -4px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 6px;
+    border: 1.5px solid var(--oro);
+    background: var(--caja);
+    padding: 4px 10px;
+    line-height: 1;
+  }
+
+  .carta-plazas.ultima {
+    border-color: var(--acento-borde);
+  }
+
+  .carta-plazas b {
+    font-family: var(--letra-titulos);
+    font-size: 20px;
+    color: var(--texto);
+    font-variant-numeric: lining-nums;
+  }
+
+  .carta-plazas small {
+    margin-top: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--suave);
+    text-transform: uppercase;
+  }
+
+  .carta-reflejo {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: 16px;
+    opacity: 0;
+    mix-blend-mode: soft-light;
+    transition: opacity 0.3s;
+  }
+
+  .carta:hover .carta-reflejo {
+    opacity: 1;
+  }
+
+  /* Dorso de carta, para las de atrás del mazo */
+  .carta-dorso > div {
+    display: grid;
+    flex-grow: 1;
+    place-items: center;
+    border-radius: 11px;
+    border: 1.5px solid var(--marco);
+    background-color: var(--portada);
+    background-image:
+      repeating-linear-gradient(45deg, color-mix(in srgb, var(--marco) 22%, transparent) 0 1.5px, transparent 1.5px 14px),
+      repeating-linear-gradient(-45deg, color-mix(in srgb, var(--marco) 22%, transparent) 0 1.5px, transparent 1.5px 14px);
+  }
+
+  /* Halo que late alrededor de «Plaza liberada». Se anima un pseudoelemento
+     con opacidad y escala, no la sombra, para no repintar en cada fotograma. */
+
+  .latido {
+    position: relative;
+  }
+
+  .latido::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cta) 55%, transparent);
+    animation: latido 2.4s ease-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes latido {
+    from {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.18, 1.45);
+    }
   }
 }
 

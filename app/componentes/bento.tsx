@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { Inicial } from "@/app/componentes/inicial"
 import { clases } from "@/lib/clases"
+import { PASOS } from "@/lib/contenido"
 import { valoracion } from "@/lib/formato"
 import { Foco } from "./efectos"
 
@@ -127,17 +128,17 @@ export function Bento({ directores }: { directores: { nombre: string; valoracion
       </div>
       <div className="grid gap-4 md:grid-cols-6">
         <Casilla
-          romano="I"
-          titulo="Busca por juego, zona y fecha"
-          texto="Todas las mesas de las tiendas y de los directores, en un sitio y sin entrar en ningún grupo."
+          romano={PASOS[0].romano}
+          titulo={PASOS[0].titulo}
+          texto={PASOS[0].texto}
           className="md:col-span-3"
         >
           <Buscando />
         </Casilla>
         <Casilla
-          romano="II"
-          titulo="Mira quién dirige"
-          texto="Cuántas partidas lleva y qué nota le han puesto quienes ya han jugado en su mesa."
+          romano={PASOS[1].romano}
+          titulo={PASOS[1].titulo}
+          texto={PASOS[1].texto}
           className="md:col-span-3"
         >
           <div className="flex items-center gap-4" aria-hidden="true">
@@ -154,28 +155,28 @@ export function Bento({ directores }: { directores: { nombre: string; valoracion
           </div>
         </Casilla>
         <Casilla
-          romano="III"
-          titulo="Plazas de verdad"
-          texto="Ves cuántas quedan antes de apuntarte, sin preguntar por privado."
+          romano={PASOS[2].romano}
+          titulo={PASOS[2].titulo}
+          texto={PASOS[2].texto}
           className="md:col-span-2"
         >
           <Asientos />
         </Casilla>
         <Casilla
-          romano="IV"
-          titulo="Te avisamos"
-          texto="Antes de cada sesión, tu mesa confirma si viene. Nada de descubrirlo el mismo día."
+          romano={PASOS[3].romano}
+          titulo={PASOS[3].titulo}
+          texto={PASOS[3].texto}
           className="md:col-span-2"
         >
           <Aviso />
         </Casilla>
         <Casilla
-          romano="V"
-          titulo="Si alguien falla, la plaza vuelve"
-          texto="Una baja de última hora sale como plaza liberada, para que otra persona la aproveche."
+          romano={PASOS[4].romano}
+          titulo={PASOS[4].titulo}
+          texto={PASOS[4].texto}
           className="md:col-span-2"
         >
-          <span className="insignia insignia-aviso animate-latido px-3 py-1.5 text-[15px]">Plaza liberada</span>
+          <span className="insignia insignia-aviso latido px-3 py-1.5 text-[15px]">Plaza liberada</span>
         </Casilla>
       </div>
     </section>

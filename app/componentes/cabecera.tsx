@@ -7,7 +7,7 @@ import { MenuMovil } from "./menu-movil"
 
 const ENLACE = "font-semibold text-texto no-underline whitespace-nowrap hover:text-oro"
 
-/** Fija arriba al bajar, para tener siempre a mano el buscador y la cuenta. */
+/** Fija arriba al bajar, para tener siempre a mano el buscador y la publicación. */
 export function Cabecera() {
   return (
     <header className="sticky top-0 z-40 border-b-[1.5px] border-marco bg-cabecera/95 backdrop-blur-sm">
@@ -20,11 +20,11 @@ export function Cabecera() {
           <Link href="/#partidas" className={`${ENLACE} hidden md:inline`}>
             Buscar partidas
           </Link>
-          <Link href="/directores" className={`${ENLACE} hidden sm:inline`}>
-            Para directores
+          <Link href="/#que-es" className={`${ENLACE} hidden lg:inline`}>
+            Qué es Hoguera
           </Link>
-          <Link href="/entrar" className="boton-borde max-sm:hidden">
-            Entrar
+          <Link href="/directores" className="boton-borde max-sm:hidden">
+            Publicar mi mesa
           </Link>
           <BotonTema />
           <MenuMovil />

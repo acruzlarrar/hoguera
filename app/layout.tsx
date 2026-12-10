@@ -2,23 +2,19 @@ import type { Metadata, Viewport } from "next"
 import type { ReactNode } from "react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 
-// Letras servidas desde el propio proyecto, sin pedir nada a Google
-import "@fontsource/barlow/400.css"
-import "@fontsource/barlow/500.css"
-import "@fontsource/barlow/600.css"
-import "@fontsource/barlow/700.css"
-import "@fontsource/vollkorn/500-italic.css"
-import "@fontsource/vollkorn/400-italic.css"
-import "@fontsource/vollkorn/700.css"
-import "@fontsource/vollkorn-sc/700.css"
 import "./globals.css"
 
+import { Dibujos } from "./componentes/adornos"
 import { Cabecera } from "./componentes/cabecera"
 import { Pie } from "./componentes/pie"
 import { Avisos } from "./componentes/ui/avisos"
 import { GUION_DEL_TEMA } from "./guion-tema"
+import { barlow, vollkorn, vollkornVersalitas } from "./letras"
+import { datosEstructuradosEnTexto } from "@/lib/datos-estructurados"
 import { SITIO } from "@/lib/sitio"
 
+// Cada página pone su propia URL canónica (alternates.canonical): si fuera
+// aquí, todas apuntarían a la portada.
 export const metadata: Metadata = {
   metadataBase: new URL(SITIO.url),
   title: {
@@ -26,7 +22,11 @@ export const metadata: Metadata = {
     template: `%s | ${SITIO.nombre}`,
   },
   description: SITIO.descripcion,
-  alternates: { canonical: "/" },
+  applicationName: SITIO.nombre,
+  keywords: SITIO.temas,
+  authors: [{ name: SITIO.autor }],
+  creator: SITIO.autor,
+  category: "juegos de rol",
   openGraph: {
     type: "website",
     locale: "es_ES",
@@ -48,9 +48,16 @@ export const viewport: Viewport = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     // El guion puede cambiar el tema antes de que React arranque
-    <html lang="es" suppressHydrationWarning>
+    <html
+      lang="es"
+      className={`${barlow.variable} ${vollkorn.variable} ${vollkornVersalitas.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <script dangerouslySetInnerHTML={{ __html: GUION_DEL_TEMA }} />
+        <Dibujos />
+        {/* Quién es Hoguera, para buscadores y agentes de IA (schema.org) */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: datosEstructuradosEnTexto() }} />
         <a href="#contenido" className="saltar">
           Saltar al contenido
         </a>

@@ -21,7 +21,7 @@ export function PortadaClasica({ children }: { children: ReactNode }) {
         {children}
         <p className="mt-6 text-portada-texto">
           ¿Diriges partidas?{" "}
-          <Link href="/publicar" className="font-bold text-portada-oro hover:text-portada-titulo">
+          <Link href="/directores" className="font-bold text-portada-oro hover:text-portada-titulo">
             Publica tu mesa
           </Link>
         </p>

@@ -34,6 +34,15 @@ export function fechaCorta(inicio: string): string {
   return `${mayuscula(limpiar(p.weekday))} ${p.day} ${limpiar(p.month)}, ${hora(inicio)}`
 }
 
+/** «4 horas», «3 horas y media», «1 hora» */
+export function duracion(inicio: string, fin: string): string {
+  const medias = Math.round((Date.parse(fin) - Date.parse(inicio)) / 1_800_000)
+  const horas = Math.floor(medias / 2)
+  const nombre = horas === 1 ? "hora" : "horas"
+  if (horas === 0) return "Media hora"
+  return medias % 2 === 0 ? `${horas} ${nombre}` : `${horas} ${nombre} y media`
+}
+
 export function precio(euros: number): string {
   if (euros === 0) return "Gratis"
   return new Intl.NumberFormat("es-ES", {

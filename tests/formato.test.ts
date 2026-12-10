@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { diaEnEspana, edad, fechaCorta, fechaLarga, hora, inicial, plazasLibres, precio, quedan, valoracion } from "@/lib/formato"
+import { diaEnEspana, duracion, edad, fechaCorta, fechaLarga, hora, inicial, plazasLibres, precio, quedan, valoracion } from "@/lib/formato"
 
 describe("fechas en hora de España", () => {
   it("escribe la fecha larga con el horario", () => {
@@ -17,6 +17,12 @@ describe("fechas en hora de España", () => {
   it("convierte una hora en UTC a la de España", () => {
     expect(hora("2026-12-12T16:00:00Z")).toBe("17:00")
     expect(hora("2026-07-04T16:00:00Z")).toBe("18:00")
+  })
+
+  it("calcula la duración en horas y medias horas", () => {
+    expect(duracion("2026-12-12T17:00:00+01:00", "2026-12-12T21:00:00+01:00")).toBe("4 horas")
+    expect(duracion("2026-12-18T18:00:00+01:00", "2026-12-18T21:30:00+01:00")).toBe("3 horas y media")
+    expect(duracion("2026-12-18T18:00:00+01:00", "2026-12-18T19:00:00+01:00")).toBe("1 hora")
   })
 
   it("el día cambia a medianoche de España, no de UTC", () => {

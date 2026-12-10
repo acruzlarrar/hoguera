@@ -70,18 +70,24 @@ export function Chispas({ children, className }: { children: ReactNode; classNam
   )
 }
 
-/** Un borde de luz que da vueltas alrededor del bloque. */
+/**
+ * Un borde de luz que da vueltas alrededor del bloque. Gira una capa entera
+ * (transform), que lo hace la tarjeta gráfica, en vez de recalcular el
+ * degradado en cada fotograma. La capa va recortada en su propio contenedor
+ * para que lo de dentro (como el remate del marco) pueda asomar.
+ */
 export function BordeVivo({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={clases("relative rounded-[13px] p-[2px]", className)}>
-      <div
-        className="absolute inset-0 animate-giro rounded-[13px]"
-        style={{
-          background:
-            "conic-gradient(from var(--angulo), transparent 0deg, var(--marco) 60deg, var(--llama) 90deg, var(--marco) 120deg, transparent 180deg, transparent 360deg)",
-        }}
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 overflow-hidden rounded-[13px]" aria-hidden="true">
+        <div
+          className="absolute top-1/2 left-1/2 aspect-square w-[150%] -translate-x-1/2 -translate-y-1/2 animate-giro"
+          style={{
+            background:
+              "conic-gradient(transparent 0deg, var(--marco) 60deg, var(--llama) 90deg, var(--marco) 120deg, transparent 180deg, transparent 360deg)",
+          }}
+        />
+      </div>
       <div className="relative">{children}</div>
     </div>
   )

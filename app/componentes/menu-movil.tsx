@@ -8,9 +8,10 @@ import { CerrarPanel, PanelLateral } from "./ui/panel-lateral"
 const ENLACES = [
   { href: "/#partidas", texto: "Buscar partidas" },
   { href: "/#juegos", texto: "Explorar por juego" },
+  { href: "/#que-es", texto: "Qué es Hoguera" },
   { href: "/#primera-vez", texto: "Si es tu primera vez" },
-  { href: "/directores", texto: "Para directores" },
-  { href: "/publicar", texto: "Publicar mi mesa" },
+  { href: "/sobre-hoguera", texto: "Sobre Hoguera" },
+  { href: "/contacto", texto: "Contacto" },
 ]
 
 /** En el móvil, los enlaces de la cabecera van en un panel lateral. */
@@ -43,8 +44,8 @@ export function MenuMovil() {
       </nav>
       <div className="mt-auto border-t border-linea p-5">
         <CerrarPanel asChild>
-          <Link href="/entrar" className="cta w-full">
-            Entrar
+          <Link href="/directores" className="cta w-full">
+            Publicar mi mesa
           </Link>
         </CerrarPanel>
       </div>

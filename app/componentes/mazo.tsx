@@ -5,11 +5,13 @@ import { Shuffle } from "lucide-react"
 import { motion, useReducedMotion } from "motion/react"
 
 import type { Partida } from "@/lib/modelo"
-import { CartaPartida } from "./carta-partida"
+import { CartaDorso, CartaPartida } from "./carta-partida"
 
 // Un mazo con las próximas partidas: cada pocos segundos la carta de delante
 // pasa al fondo (inspirado en «Card Swap» de React Bits). Se para al pasar el
-// ratón o al llegar con el teclado, y se puede barajar a mano.
+// ratón o al llegar con el teclado, y se puede barajar a mano. Las de atrás se
+// ven por el dorso, como en un mazo de verdad, y se dan la vuelta al llegar
+// delante: así la página no lleva tres cartas enteras que no se ven.
 
 const POSICIONES = [
   { x: 0, y: 0, rotate: 0, scale: 1 },
@@ -75,7 +77,7 @@ export function Mazo({ partidas }: { partidas: Partida[] }) {
               inert={sitio !== 0}
               aria-hidden={sitio !== 0 || undefined}
             >
-              <CartaPartida partida={partida} quieta={sitio !== 0} />
+              {sitio === 0 ? <CartaPartida partida={partida} /> : <CartaDorso />}
             </motion.div>
           )
         })}

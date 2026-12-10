@@ -1,35 +1,15 @@
-import type { ReactNode } from "react"
 import Link from "next/link"
 import { Store } from "lucide-react"
 
+import { ORGANIZADORES } from "@/lib/contenido"
 import { Dado, Esquinas } from "./adornos"
 
-const BLOQUES = [
-  {
-    id: "directores",
-    titulo: "Si diriges partidas",
-    emblema: <Dado className="size-9" />,
-    puntos: [
-      "Las plazas y la lista de inscritos se llevan solas.",
-      "Antes de cada sesión, tu mesa confirma si viene.",
-      "Si hay que mover la fecha, propones huecos y la mesa elige.",
-    ],
-    enlace: { href: "/publicar", texto: "Publicar mi mesa" },
-  },
-  {
-    id: "tiendas",
-    titulo: "Si tienes una tienda",
-    emblema: <Store className="size-8" strokeWidth={1.6} />,
-    puntos: [
-      "Una página para tu tienda, con su calendario.",
-      "Un enlace de cada partida para tu Instagram y tu WhatsApp.",
-      "Asigna las mesas a los directores que juegan en tu sala.",
-    ],
-    enlace: { href: "/entrar", texto: "Dar de alta mi tienda" },
-  },
-] satisfies { id: string; titulo: string; emblema: ReactNode; puntos: string[]; enlace: { href: string; texto: string } }[]
+const EMBLEMAS = {
+  directores: <Dado className="size-9" />,
+  tiendas: <Store className="size-8" strokeWidth={1.6} />,
+} as const
 
-/** La franja para quien organiza: qué gana publicando aquí. */
+/** Beneficios para quien organiza: qué gana publicando aquí. */
 export function Organizadores() {
   return (
     <section className="contenedor pb-16" aria-labelledby="titulo-organizadores">
@@ -44,7 +24,7 @@ export function Organizadores() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
-        {BLOQUES.map((bloque) => (
+        {ORGANIZADORES.map((bloque) => (
           <article
             key={bloque.id}
             className="marco flex flex-col gap-5 bg-superficie p-6 sm:p-8"
@@ -53,7 +33,7 @@ export function Organizadores() {
             <Esquinas />
             <div className="flex items-center gap-4">
               <span className="grid size-14 flex-none place-items-center rounded-full border-[1.5px] border-marco bg-caja text-oro">
-                {bloque.emblema}
+                {EMBLEMAS[bloque.id]}
               </span>
               <h3 id={`titulo-${bloque.id}`} className="text-[24px] text-titulo">
                 {bloque.titulo}
